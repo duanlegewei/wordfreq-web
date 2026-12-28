@@ -455,8 +455,9 @@ def build_chart(chart_name: str, items, article_title: str, height: int = CHART_
 # 4. 将 pyecharts 图表嵌入 Streamlit（优先使用本地 echarts.min.js，离线可用）
 # ---------------------------------------------------------------------------
 @st.cache_data(show_spinner=False)
-def load_local_echarts_js() -> str:
-    js_path = Path(__file__).resolve().parent / "assets" / "echarts.min.js"
+def load_local_js(filename: str) -> str:
+    """读取本地 JS 资源（echarts.min.js / echarts-wordcloud.min.js），离线可用。"""
+    js_path = Path(__file__).resolve().parent / "assets" / filename
     if js_path.exists():
         return js_path.read_text(encoding="utf-8")
     return ""
@@ -464,14 +465,19 @@ def load_local_echarts_js() -> str:
 
 def display_chart(chart, height: int = CHART_HEIGHT):
     embed_html = chart.render_embed()
-    local_js = load_local_echarts_js()
-    if local_js:
-        embed_html = re.sub(
-            r'<script[^>]*src="[^"]*echarts\.min\.js"[^>]*></script>',
-            lambda _m: '<script type="text/javascript">' + local_js + "</script>",
-            embed_html,
-            count=1,
-        )
+    # 将外部 CDN 脚本全部替换为本地内联资源，避免网络/证书问题导致图表空白
+    for filename, pattern in (
+        ("echarts.min.js", r'<script[^>]*src="[^"]*echarts\.min\.js"[^>]*></script>'),
+        ("echarts-wordcloud.min.js", r'<script[^>]*src="[^"]*echarts-wordcloud\.min\.js"[^>]*></script>'),
+    ):
+        local_js = load_local_js(filename)
+        if local_js:
+            embed_html = re.sub(
+                pattern,
+                lambda _m, js=local_js: '<script type="text/javascript">' + js + "</script>",
+                embed_html,
+                count=1,
+            )
     embed_html = embed_html.replace(
         "<body >", '<body style="margin:0;padding:0;overflow:hidden;">'
     )
