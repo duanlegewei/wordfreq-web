@@ -1,0 +1,120 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "meta": {
+    "name": "Project Design Tokens",
+    "version": "1.0.0",
+    "system": "Ant Design 5",
+    "principlesFrom": ["Apple HIG", "Primer", "Material Design 3", "Fluent 2", "Carbon"],
+    "gridBase": 8,
+    "subUnit": 4,
+    "gridColumns": 24,
+    "designBoardWidth": 1440,
+    "contentMaxWidth": 1168
+  },
+  "spacing": {
+    "0": "0px",
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "20px",
+    "6": "24px",
+    "8": "32px",
+    "10": "40px",
+    "12": "48px",
+    "16": "64px",
+    "24": "96px"
+  },
+  "radius": {
+    "xs": "2px",
+    "sm": "4px",
+    "md": "6px",
+    "lg": "8px"
+  },
+  "typography": {
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+    "fontSize": {
+      "sm": "12px",
+      "base": "14px",
+      "heading4": "16px",
+      "heading3": "20px",
+      "heading2": "24px",
+      "heading1": "30px"
+    },
+    "fontWeight": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "lineHeight": {
+      "heading": 1.4,
+      "base": 1.57,
+      "sm": 1.5
+    }
+  },
+  "color": {
+    "primary": "#1677ff",
+    "text": "#1f2937",
+    "textSecondary": "#4b5563",
+    "textTertiary": "#6b7280",
+    "border": "#e5e7eb",
+    "bgPage": "#ffffff",
+    "bgContainer": "#ffffff",
+    "bgSubtle": "#f8fafc",
+    "success": "#16a34a",
+    "error": "#dc2626",
+    "info": "#0284c7"
+  },
+  "shadow": {
+    "card": "0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02)"
+  },
+  "control": {
+    "heightSM": "24px",
+    "height": "32px",
+    "heightLG": "40px",
+    "sidebarWidth": "288px",
+    "metricHeight": "88px",
+    "textareaHeight": "88px",
+    "touchTargetMin": "44px"
+  },
+  "gutter": {
+    "sm": "8px",
+    "md": "16px",
+    "lg": "24px"
+  },
+  "breakpoints": {
+    "xs": 0,
+    "sm": 576,
+    "md": 768,
+    "lg": 992,
+    "xl": 1200,
+    "xxl": 1600
+  },
+  "responsive": {
+    "chartHeight": {
+      "xs": 360,
+      "sm": 360,
+      "md": 440,
+      "lg": 520,
+      "xl": 520,
+      "xxl": 520
+    },
+    "tableHeight": {
+      "xs": 400,
+      "sm": 400,
+      "md": 480,
+      "lg": 560,
+      "xl": 560,
+      "xxl": 560
+    },
+    "contentPaddingX": {
+      "xs": "16px",
+      "sm": "16px",
+      "md": "24px",
+      "lg": "24px",
+      "xl": "24px",
+      "xxl": "24px"
+    }
+  }
+}

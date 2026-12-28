@@ -1,0 +1,11 @@
+# Streamlit 主题配置：数值必须与 design_tokens.json 的 color / typography 保持一致
+# 修改设计 Token 时须同步更新本文件，避免控件主题与 CSS Token 冲突。
+[theme]
+primaryColor = "#1677ff"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f8fafc"
+textColor = "#1f2937"
+font = "sans serif"
+
+[server]
+headless = true
